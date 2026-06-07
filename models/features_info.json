@@ -1,0 +1,16 @@
+{
+  "features_numeriques": [
+    "puiss_admin",
+    "puiss_max",
+    "masse_moy",
+    "nb_rapports"
+  ],
+  "features_categorielles": [
+    "energ_simple",
+    "type_boite",
+    "norme_euro",
+    "hybride"
+  ],
+  "target": "co2_mixte",
+  "nom_modele": "Random Forest (opt.)"
+}
