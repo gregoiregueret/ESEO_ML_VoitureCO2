@@ -12,7 +12,7 @@ fastapi==0.111.0
 uvicorn==0.29.0      # serveur ASGI qui fait tourner FastAPI
 
 # Machine Learning
-scikit-learn==1.4.2  # doit correspondre à la version utilisée dans le notebook
+scikit-learn==1.6.1  # doit correspondre à la version utilisée dans le notebook
 joblib==1.4.0        # sérialisation/désérialisation des modèles .pkl
 
 # Manipulation de données
