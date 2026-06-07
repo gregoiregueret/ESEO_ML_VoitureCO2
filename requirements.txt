@@ -1,0 +1,23 @@
+# requirements.txt
+# -----------------
+# Liste des dépendances Python nécessaires pour faire tourner l'API.
+# Docker installe exactement ces versions — ce qui garantit que
+# l'API se comporte de la même façon sur toutes les machines.
+#
+# Pour installer localement (hors Docker) :
+#   pip install -r requirements.txt
+
+# API web
+fastapi==0.111.0
+uvicorn==0.29.0      # serveur ASGI qui fait tourner FastAPI
+
+# Machine Learning
+scikit-learn==1.4.2  # doit correspondre à la version utilisée dans le notebook
+joblib==1.4.0        # sérialisation/désérialisation des modèles .pkl
+
+# Manipulation de données
+pandas==2.2.2
+numpy==1.26.4
+
+# Validation des données (inclus dans fastapi, listé pour être explicite)
+pydantic==2.7.1

@@ -1,0 +1,76 @@
+# =============================================================
+# docker-compose.yml — Orchestration des services
+# =============================================================
+#
+# Docker Compose permet de décrire et lancer plusieurs conteneurs
+# en une seule commande : docker compose up
+#
+# Architecture de ce projet :
+#
+#   [service: model-loader]          [service: api]
+#   Exécute save_model.py       →    Charge models/ et répond
+#   Sauvegarde les .pkl               aux requêtes HTTP
+#        ↓                                  ↑
+#        └──────── volume: models ──────────┘
+#
+# Le volume "models" est le lien entre les deux services :
+# model-loader écrit dedans, api lit dedans.
+# Sans volume, les fichiers d'un conteneur ne sont pas visibles
+# par l'autre — chaque conteneur a son propre système de fichiers.
+# =============================================================
+
+services:
+
+  # -----------------------------------------------------------
+  # Service 1 : préparation du modèle
+  # -----------------------------------------------------------
+  # Ce service entraîne le modèle et sauvegarde les fichiers .pkl
+  # dans le volume partagé. Il s'arrête une fois terminé
+  # (ce n'est pas un serveur, juste un script).
+  model-loader:
+    build:
+      context: ../../Downloads/projet-co2-2
+      dockerfile: Dockerfile.model
+    volumes:
+      # On monte le volume "models" dans /app/models du conteneur.
+      # Tout ce que le script écrit dans /app/models sera
+      # persisté dans le volume et accessible par l'API.
+      - models:/app/models
+
+
+  # -----------------------------------------------------------
+  # Service 2 : l'API FastAPI
+  # -----------------------------------------------------------
+  api:
+    build:
+      context: ../../Downloads/projet-co2-2
+      dockerfile: Dockerfile
+    ports:
+      # "8000:8000" = port_hote:port_conteneur
+      # On redirige le port 8000 de ta machine vers le port 8000
+      # du conteneur. Sans ça, l'API n'est pas accessible depuis
+      # ton navigateur ou Postman.
+      - "8000:8000"
+    volumes:
+      # Le même volume "models" est monté en lecture dans l'API.
+      # Elle peut ainsi charger les .pkl créés par model-loader.
+      - models:/app/models
+    environment:
+      # Variable d'environnement lue par main.py pour localiser
+      # les fichiers du modèle.
+      - MODEL_DIR=/app/models
+    depends_on:
+      # L'API attend que model-loader ait fini avant de démarrer.
+      # Sans ça, l'API pourrait démarrer avant que les .pkl
+      # soient disponibles et planter au chargement.
+      model-loader:
+        condition: service_completed_successfully
+
+
+# -----------------------------------------------------------
+# Volume partagé
+# -----------------------------------------------------------
+# Docker crée et gère ce volume automatiquement.
+# Les données persistent même si les conteneurs sont arrêtés.
+volumes:
+  models:

@@ -1,0 +1,25 @@
+# =============================================================
+# Dockerfile.model — Image du service de préparation du modèle
+# =============================================================
+#
+# Ce conteneur n'est pas un serveur. Il s'exécute une seule fois,
+# entraîne le modèle, sauvegarde les fichiers .pkl dans le volume
+# partagé, puis s'arrête.
+#
+# C'est l'équivalent de la Mission 1 du cours : isoler le
+# téléchargement/préparation du modèle dans un conteneur dédié.
+# =============================================================
+
+FROM python:3.10-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# On copie les données et le script d'entraînement
+COPY data/ ./data/
+COPY save_model.py .
+
+# Ce conteneur exécute le script et s'arrête — pas de serveur
+CMD ["python", "save_model.py"]

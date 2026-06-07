@@ -1,0 +1,24 @@
+# Environnement virtuel Python
+.venv/
+env/
+venv/
+
+# Données brutes
+data/
+
+# Modèles sérialisés
+models/
+
+# Fichiers système Mac
+.DS_Store
+
+# Cache Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Fichiers PyCharm
+.idea/
+
+# Checkpoints Jupyter
+.ipynb_checkpoints/
