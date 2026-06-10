@@ -30,7 +30,6 @@ projet-co2/
 
 ### Prérequis
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) installé
-- Le fichier `data/Base_donnee_vehicule.csv` présent localement
 
 ### Démarrage en une commande
 
